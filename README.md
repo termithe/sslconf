@@ -1,5 +1,17 @@
 # SSLConf
 
+## Continuidad y traspaso a otro asistente
+
+El proyecto es un repositorio Git independiente de la herramienta de asistencia. Para continuarlo en Claude u otro entorno:
+
+1. Accede al repositorio `termithe/sslconf` con una cuenta autorizada o transfiere una copia. Conserva `AGENTS.md`, `CLAUDE.md`, `SESSION_SUMMARY.md`, este README y `package-lock.json`.
+2. Indica al nuevo asistente que lea esos archivos y compruebe `git status` y el codigo relevante. El historial de esta conversacion y las instrucciones globales de Codex no se transfieren automaticamente.
+3. No incluyas `.env`, `.env.local`, `.vercel`, `node_modules`, `.next`, certificados privados ni claves. Pueden contener secretos o ser regenerables; revisa la copia antes de compartirla. Los informes de Search Console estan fuera del repositorio y requieren exportacion independiente.
+4. Usa `.env.example` como referencia, instala con `npm ci` y configura las variables necesarias por un canal seguro. Las credenciales de GitHub, Vercel, DNS y Redis deben gestionarse por separado.
+5. Consulta los comandos y limites de pruebas en `AGENTS.md`. No publiques por defecto: `main` despliega en produccion. Antes de migrar o desplegar, confirma permisos, variables, dominio y rollback.
+
+La documentacion refleja el estado conocido; no garantiza una migracion completa ni sustituye las comprobaciones funcionales y de seguridad.
+
 SEO de `/csr` (2026-11-26): metadatos, encabezado y guía en inglés aclaran la decodificación de solicitudes PKCS#10, la comprobación de firma y el envío de la CSR a la API existente; se advierte de no compartir la clave privada. Se mantienen enlaces, rutas, canónicas y lógica de validación. Rollback: revertir los cambios y redesplegar. No se garantizan posiciones en buscadores.
 
 SEO de `/decode` (2026-11-25): metadatos más descriptivos y guía inglesa con instrucciones, límites de la decodificación y aviso de no enviar claves privadas. El certificado público se envía a la API existente; no se ha modificado su procesamiento, rutas ni canónicas. Rollback: revertir estos cambios y redesplegar. No se garantizan posiciones ni indexación.
