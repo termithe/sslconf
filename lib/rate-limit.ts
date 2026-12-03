@@ -19,8 +19,9 @@ type RateLimitResult = {
 };
 
 const memoryHits = new Map<string, RateLimitEntry>();
-const redisRestUrl = process.env.RATE_LIMIT_REDIS_REST_URL;
-const redisRestToken = process.env.RATE_LIMIT_REDIS_REST_TOKEN;
+const customRedisConfigured = Boolean(process.env.RATE_LIMIT_REDIS_REST_URL || process.env.RATE_LIMIT_REDIS_REST_TOKEN);
+const redisRestUrl = customRedisConfigured ? process.env.RATE_LIMIT_REDIS_REST_URL : process.env.KV_REST_API_URL;
+const redisRestToken = customRedisConfigured ? process.env.RATE_LIMIT_REDIS_REST_TOKEN : process.env.KV_REST_API_TOKEN;
 const redisTimeoutMs = Number(process.env.RATE_LIMIT_REDIS_TIMEOUT_MS ?? 1500);
 const redisFailOpen = process.env.RATE_LIMIT_REDIS_FAIL_OPEN !== "0";
 const keySalt = process.env.RATE_LIMIT_KEY_SALT ?? process.env.SSLCONF_LOG_SALT ?? "sslconf-local";
@@ -55,6 +56,9 @@ function cleanupExpired(now: number) {
 }
 
 export function clientIpFromRequest(request: NextRequest) {
+  if (process.env.VERCEL === "1") {
+    return request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() || "local";
+  }
   return (
     request.headers.get("cf-connecting-ip") ??
     request.headers.get("x-real-ip") ??

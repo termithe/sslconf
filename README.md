@@ -1,5 +1,7 @@
 # SSLConf
 
+Rate limit Redis (2026-12-03): la integracion Vercel Marketplace puede aportar `KV_REST_API_URL` y `KV_REST_API_TOKEN`; la app los usa como pareja alternativa si no hay ninguna variable `RATE_LIMIT_REDIS_REST_*`. Un par personalizado incompleto no se mezcla con credenciales Marketplace y utiliza el fallback existente. En Vercel se usa `x-vercel-forwarded-for`, no `cf-connecting-ip`; detras de un proxy puede identificarse la IP del proxy, por lo que hay que revisar falsos positivos antes de cambiar la topologia. Redis no comparte la cache de informes. Al fallar Redis, por defecto se usa memoria por instancia (`RATE_LIMIT_REDIS_FAIL_OPEN=1`); la proteccion distribuida disminuye. Validar `X-RateLimit-Source: redis` despues de desplegar y monitorizar cuota Upstash. Rollback: revertir el commit de esta integracion y redesplegar; las variables permanecen en Vercel y deben gestionarse separadamente.
+
 ## Continuidad y traspaso a otro asistente
 
 El proyecto es un repositorio Git independiente de la herramienta de asistencia. Para continuarlo en Claude u otro entorno:
